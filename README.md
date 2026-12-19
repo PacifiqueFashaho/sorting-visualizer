@@ -1,5 +1,7 @@
 # SortLab
 
+**[Try the live demo](https://pacifiquefashaho.me/sorting-visualizer/)**
+
 SortLab is an interactive sorting visualizer built with HTML, CSS and JavaScript. Step through Bubble Sort, Insertion Sort, Merge Sort and Quick Sort on the same array. Each operation updates the chart, an explanation, the counters and a highlighted line of pseudocode.
 
 ## Run locally
