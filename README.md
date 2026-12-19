@@ -1,7 +1,6 @@
 # SortLab
 
 [![CI status on main](https://github.com/PacifiqueFashaho/sorting-visualizer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PacifiqueFashaho/sorting-visualizer/actions/workflows/ci.yml)
-[![Latest GitHub release](https://img.shields.io/github/v/release/PacifiqueFashaho/sorting-visualizer)](https://github.com/PacifiqueFashaho/sorting-visualizer/releases/latest)
 
 **[Try the live demo](https://pacifiquefashaho.me/sorting-visualizer/)**
 
