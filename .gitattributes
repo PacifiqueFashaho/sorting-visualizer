@@ -1,0 +1,9 @@
+* text=auto
+
+# Keep the static site, Node modules and docs consistent across platforms.
+*.html text eol=lf
+*.css text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
