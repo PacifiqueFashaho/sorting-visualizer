@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bubble Sort · SortLab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/main.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap masthead">
+      <div class="brand">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="10" fill="currentColor"/>
+          <path d="M10 23v-6m7 6V9m7 14V13" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        SortLab
+      </div>
+      <div class="algorithms" role="radiogroup" aria-label="Sorting algorithm">
+        <label><input type="radio" name="algorithm" value="bubble" checked>Bubble Sort</label>
+        <label><input type="radio" name="algorithm" value="insertion">Insertion Sort</label>
+        <label><input type="radio" name="algorithm" value="merge">Merge Sort</label>
+        <label><input type="radio" name="algorithm" value="quick">Quick Sort</label>
+      </div>
+      <span class="keys"><kbd>Tab</kbd> to focus <span>·</span> <kbd>←</kbd> <kbd>→</kbd> to change sort</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <div class="title-row">
+          <h1 id="title" tabindex="-1">Bubble Sort</h1>
+          <a href="#guide">How it works <span aria-hidden="true">↓</span></a>
+        </div>
+        <p id="summary">Compare neighboring values and swap them if the left one is larger.</p>
+      </div>
+      <dl>
+        <div><dt>Comparisons</dt><dd id="comparisons">0</dd></div>
+        <div><dt id="move-label">Swaps</dt><dd id="moves">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-label="Step through Bubble Sort">
+      <div class="chart-header">
+        <div class="array-controls" role="group" aria-label="Choose an array">
+          <label for="size">Size</label>
+          <select id="size" aria-label="Size for random array"></select>
+          <button id="random" type="button" title="Generate random values from 1 to 99">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-3-3 3 3-3 3"/></svg>
+            Random
+          </button>
+          <button id="custom" type="button" aria-haspopup="dialog">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+            Custom
+          </button>
+        </div>
+        <ul class="legend" aria-label="Bar legend">
+          <li class="bubble-only"><i class="idle"></i>Unsorted</li>
+          <li class="insertion-only"><i class="gap"></i>Gap</li>
+          <li class="merge-only"><i class="left-half"></i>Left</li>
+          <li class="merge-only"><i class="right-half"></i>Right</li>
+          <li class="quick-only"><i class="pivot"></i>Pivot</li>
+          <li class="quick-only"><i class="less"></i>&lt; pivot</li>
+          <li class="quick-only"><i class="greater"></i>≥ pivot</li>
+          <li class="not-quick"><i class="compare"></i>Comparing</li>
+          <li class="bubble-only"><i class="swap"></i>Swapping</li>
+          <li class="insertion-only"><i class="shift"></i>Shift</li>
+          <li><i class="sorted"></i><span id="ordered">Sorted</span></li>
+        </ul>
+        <span id="step">Step 0</span>
+        <span class="sr-only" role="status" id="loaded"></span>
+      </div>
+      <div class="chart" tabindex="0" role="region" aria-label="Array values and zero-based indices">
+        <ol id="bars" role="list"></ol>
+      </div>
+      <section class="merge-only" id="sources" aria-label="Merge Sort halves"></section>
+      <div id="partition" class="quick-only" role="group" aria-label="Current partition"></div>
+      <div class="toolbar">
+        <div class="feedback">
+          <span id="symbol" aria-hidden="true"></span>
+          <div>
+            <span class="sr-only" id="announcement" role="status" aria-atomic="true"></span>
+            <h2 id="action">Loading visualization…</h2>
+            <p id="explanation">Open this page through a local web server with JavaScript enabled.</p>
+          </div>
+        </div>
+        <div class="speed">
+          <label for="speed">Speed</label>
+          <select id="speed" aria-describedby="speed-help">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+          <span id="speed-help" class="sr-only">At 1×, one operation runs per second.</span>
+        </div>
+        <div class="controls">
+          <button id="reset" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 2 8"/></svg>
+            <span>Reset</span>
+          </button>
+          <button id="next" type="button">
+            Next Step
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 5 8 7-8 7M18 5v14"/></svg>
+          </button>
+          <button id="play" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path class="play-icon" d="M6 4 19 12 6 20Z"/>
+              <path class="pause-icon" d="M6 5h3v14H6zm9 0h3v14h-3z"/>
+            </svg>
+            <span>Play</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <p class="hint">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>
+      <span class="bubble-only">Each bar shows a value. Brackets below show array indices, starting at 0.</span>
+      <span class="insertion-only">The number above the gap is held aside. Each insertion grows the sorted section by one.</span>
+      <span class="merge-only">Crossed-out values have been written back. The arrow marks the next open index.</span>
+      <span class="quick-only">P marks the pivot. A question mark means the value still needs checking. A check mark means the position is final.</span>
+    </p>
+    <section id="guide" class="panel" tabindex="-1" aria-labelledby="guide-title">
+      <h2 id="guide-title"></h2>
+      <div class="guide-columns">
+        <div>
+          <ol id="method" role="list"></ol>
+          <h3>Stability</h3>
+          <p><strong id="stability"></strong> <span id="ties"></span></p>
+          <h3>When to use it</h3>
+          <p id="tradeoff"></p>
+        </div>
+        <div class="pseudo">
+          <h3>Pseudocode <span id="line-status"></span></h3>
+          <pre tabindex="0" aria-label="Pseudocode for the selected algorithm"><code id="listing"></code></pre>
+          <p id="notation"></p>
+        </div>
+      </div>
+      <div class="example">
+        <h3>Try the same input</h3>
+        <p>Use <strong>Custom</strong> to load <code id="sample"></code>. <span id="prediction"></span></p>
+      </div>
+      <h3 class="cost-heading">Time and space complexity</h3>
+      <dl class="costs">
+        <div><dt>Best time</dt><dd id="best"></dd></div>
+        <div><dt>Average time</dt><dd id="average"></dd></div>
+        <div><dt>Worst time</dt><dd id="worst"></dd></div>
+        <div><dt>Extra space</dt><dd id="space"></dd></div>
+      </dl>
+      <p id="reason"></p>
+      <p class="cost-note">Big O describes how work or memory grows as the number of values <em>n</em> increases.
+        Average time assumes a random ordering of distinct values. These costs cover the sorting algorithm.
+        SortLab also copies the array and redraws the chart at each step, using O(n) extra space for the display.</p>
+      <a href="#title">Back to chart <span aria-hidden="true">↑</span></a>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="array-form">
+      <h2 id="editor-title">Custom array</h2>
+      <p id="array-help">Enter 1–20 numbers separated by commas or spaces. Try negatives, decimals or repeated values.</p>
+      <label for="values">Values</label>
+      <textarea id="values" rows="3" placeholder="8, -2, 0, 3.5, 8" autofocus
+        spellcheck="false" aria-describedby="array-help array-error"></textarea>
+      <p id="array-error" role="alert"></p>
+      <div class="editor-actions">
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" id="apply">Load array</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
